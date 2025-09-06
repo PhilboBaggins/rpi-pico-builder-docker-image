@@ -15,6 +15,10 @@ while [ $# -gt 0 ]; do
             PROJECT_DIRECTORY="$2"
             shift 2
             ;;
+        -b|--build-dir)
+            BUILD_DIRECTORY="$2"
+            shift 2
+            ;;
         -c|--copy-sdk-import-file)
             COPY_SDK_IMPORT_FILE=true
             shift 1
@@ -23,6 +27,7 @@ while [ $# -gt 0 ]; do
             echo "Usage: $0 [options]"
             echo "Options:"
             echo "  -p, --project-dir <dir>     Specify project directory (default: current directory)"
+            echo "  -b, --build-dir <dir>       Specify build directory (default: build)"
             echo "  -c, --copy-sdk-import-file  Copy pico_sdk_import.cmake from Pico SDK directory"
             echo "  --help                      Show this help message"
             exit 0
