@@ -1,0 +1,7 @@
+{
+    "recommendations": [
+        "ban.spellright",
+        "davidanson.vscode-markdownlint",
+        "timonwong.shellcheck"
+    ]
+}
