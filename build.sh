@@ -5,12 +5,38 @@ set -o errexit  # (set -e) Exit if any statement returns non-true value
 
 BUILD_DIRECTORY="build"
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release"
+PROJECT_DIRECTORY="$(pwd)"
+
+# Parse arguments
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -p|--project-dir)
+            PROJECT_DIRECTORY="$2"
+            shift 2
+            ;;
+        --help)
+            echo "Usage: $0 [options]"
+            echo "Options:"
+            echo "  -p, --project-dir <dir>     Specify project directory (default: current directory)"
+            echo "  --help                      Show this help message"
+            exit 0
+            ;;
+        *)
+            echo "Error: Unknown argument: $1"
+            exit 1
+            ;;
+    esac
+done
+
+# Change to the project directory
+cd "$PROJECT_DIRECTORY"
+echo "Now in directory: $(pwd)"
 
 # Create build directory and run cmake if necessary
 if [ ! -d "$BUILD_DIRECTORY" ]; then
     mkdir -p "$BUILD_DIRECTORY"
     cd "$BUILD_DIRECTORY"
-    eval cmake $CMAKE_ARGS ..
+    cmake $CMAKE_ARGS ..
     cd ../
 fi
 

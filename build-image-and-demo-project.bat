@@ -7,6 +7,4 @@ cd /d %~dp0
 
 docker build -t %DOCKER_IMAGE_NAME% .
 
-cd demo-project
-docker run -it --rm -v %cd%:/project -t %DOCKER_IMAGE_NAME%
-cd ..
+docker run -it --rm -v %cd%:/project -t %DOCKER_IMAGE_NAME% -p demo-project

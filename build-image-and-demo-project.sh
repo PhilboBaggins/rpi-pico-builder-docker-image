@@ -9,6 +9,4 @@ cd "$(dirname -- "$0")"
 
 docker build -t $DOCKER_IMAGE_NAME .
 
-cd demo-project
-docker run -it --rm -v "$(pwd):/project" -t $DOCKER_IMAGE_NAME
-cd ..
+docker run -it --rm -v "$(pwd):/project" -t $DOCKER_IMAGE_NAME -p demo-project
