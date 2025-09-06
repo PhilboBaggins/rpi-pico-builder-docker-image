@@ -5,6 +5,7 @@ set -o errexit  # (set -e) Exit if any statement returns non-true value
 
 BUILD_DIRECTORY="build"
 CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release"
+COPY_SDK_IMPORT_FILE=false
 PROJECT_DIRECTORY="$(pwd)"
 
 # Parse arguments
@@ -14,10 +15,15 @@ while [ $# -gt 0 ]; do
             PROJECT_DIRECTORY="$2"
             shift 2
             ;;
+        -c|--copy-sdk-import-file)
+            COPY_SDK_IMPORT_FILE=true
+            shift 1
+            ;;
         --help)
             echo "Usage: $0 [options]"
             echo "Options:"
             echo "  -p, --project-dir <dir>     Specify project directory (default: current directory)"
+            echo "  -c, --copy-sdk-import-file  Copy pico_sdk_import.cmake from Pico SDK directory"
             echo "  --help                      Show this help message"
             exit 0
             ;;
@@ -31,6 +37,13 @@ done
 # Change to the project directory
 cd "$PROJECT_DIRECTORY"
 echo "Now in directory: $(pwd)"
+
+# Copy pico_sdk_import.cmake if requested
+if [ "$COPY_SDK_IMPORT_FILE" = true ]; then
+    echo "Copying pico_sdk_import.cmake from SDK directory..."
+    cp "$PICO_SDK_PATH/external/pico_sdk_import.cmake" "./"
+    touch AAA
+fi
 
 # Create build directory and run cmake if necessary
 if [ ! -d "$BUILD_DIRECTORY" ]; then
