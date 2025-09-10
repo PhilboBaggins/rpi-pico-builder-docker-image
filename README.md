@@ -41,7 +41,7 @@ The build script accepts a `-p` / `--project-dir` argument to specify a differen
 
 This can be useful if the source code you want to build is in a subdirectory but you want to mount the parent directory (e.g. to access other files in the parent directory, or because your git repository is based in the parent directory).
 
-For example, assuming your project is in a subdirectory called `source` within the current directory, you can run:
+For example, assuming your project is in a subdirectory called `source` within the current directory, you can add `--project-dir source` to the end of the `docker run` command, like so:
 
 ```bash
 docker run -it --rm -v "$(pwd):/project" -t rpi-pico-builder --project-dir source
@@ -49,7 +49,7 @@ docker run -it --rm -v "$(pwd):/project" -t rpi-pico-builder --project-dir sourc
 
 ### Advanced usage - Copy `pico_sdk_import.cmake` from Pico SDK
 
-The `-c` / `--copy-sdk-import-file` command line argument can be used to copy the `pico_sdk_import.cmake` file from the SDK into your project directory, e.g.:
+The `-c` / `--copy-sdk-import-file` command line argument can be used to copy the `pico_sdk_import.cmake` file from the SDK into your project directory, for example:
 
 ```bash
 docker run -it --rm -v "$(pwd):/project" -t rpi-pico-builder --copy-sdk-import-file
